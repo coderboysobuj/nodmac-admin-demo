@@ -1,0 +1,41 @@
+services:
+    app:
+        image: ${DOCKER_USERNAME}/nodmac-admin:latest
+        build:
+            context: .
+            dockerfile: Dockerfile
+            target: production
+        container_name: nodmac-admin
+        restart: unless-stopped
+        environment:
+            NODE_ENV: production
+        ports:
+            - '3000:3000'
+        networks:
+            - nodmac-admin
+
+    # caddy:
+    #     image: caddy:latest
+    #     container_name: caddy_server_admin
+    #     restart: always
+    #     ports:
+    #         - '80:80'
+    #         - '443:443'
+    #     volumes:
+    #         - ./Caddyfile:/etc/caddy/Caddyfile
+    #         - caddy_data:/data
+    #         - caddy_config:/config
+    #
+    #     networks:
+    #         - nodmac-admin
+    #
+    #     depends_on:
+    #         - app
+
+volumes:
+    caddy_data:
+    caddy_config:
+
+networks:
+    nodmac-admin:
+        driver: bridge
